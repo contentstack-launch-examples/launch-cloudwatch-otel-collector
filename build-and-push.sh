@@ -100,7 +100,7 @@ check_and_pull_image() {
 
 # Pull base images from Docker Hub and AWS Public ECR (before ECR login)
 check_and_pull_image "otel/opentelemetry-collector-contrib:latest" || true
-check_and_pull_image "public.ecr.aws/docker/library/alpine:latest" || true
+check_and_pull_image "public.ecr.aws/docker/library/alpine:3.25" || true
 
 # Now login to ECR after pulling base images from Docker Hub
 echo_info "Logging into ECR..."

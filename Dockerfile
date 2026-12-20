@@ -1,6 +1,6 @@
 FROM otel/opentelemetry-collector-contrib:latest AS collector
 
-FROM public.ecr.aws/docker/library/alpine:latest AS debug
+FROM public.ecr.aws/docker/library/alpine:3.25 AS debug
 # snyk-fix(25-Nov-2026): pinned zlib to >=1.4-r0 for SNYK-ALPINE324-ZLIB-22265522 — alpine:3.24.4 shipped 1.3.2-r1.
 # snyk-fix TODO: remove this pin only once the base image ships zlib >= 1.4-r0 and every build pulls a fresh base (e.g. --pull in build-and-push.sh); re-scan alone won't show it.
 # snyk-fix(25-Nov-2026): pinned libcrypto3 and libssl3 to >=3.5.9-r1 for SNYK-ALPINE324-OPENSSL-22602641, SNYK-ALPINE324-OPENSSL-22602642, SNYK-ALPINE324-OPENSSL-22602643, SNYK-ALPINE324-OPENSSL-22602645, SNYK-ALPINE324-OPENSSL-22602647.
